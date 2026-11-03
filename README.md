@@ -1,62 +1,62 @@
-# 🚀 Token Reducer
+# Ovia Inc — Token Reducer
 
-## 📚 Overview
-The **Token Reducer** is a Python utility designed to efficiently reduce the number of words or tokens in large text files. This tool is particularly useful for natural language processing (NLP) tasks, data cleaning, and preparing datasets for machine learning models.
+We built this repository as a small, practical utility for working with large text files: reduce words from large text files so the text that remains is shorter, cleaner, and easier to feed into language models and analysis pipelines.
 
-## ✨ Features
-- **Stop Word Removal**: Eliminates common words that don't add significant meaning (e.g., "and," "the," "is").
-- **Stemming and Lemmatization**: Reduces words to their root form, consolidating variations (e.g., "running" to "run").
-- **Synonym Replacement**: Replaces words with their synonyms to shorten text without losing meaning.
-- **N-gram Analysis**: Analyzes the frequency of word combinations for effective reduction.
+Context is a budget. Every word sent to a model costs time, tokens, and attention, and long documents often carry repeated filler that adds cost without adding meaning. We keep this repo open as a concrete, working example of that idea at the smallest scale — one Python function and one browser page, described exactly as they stand.
 
-🌐 Try it Online
-You can also try the Token Reducer online at <a href="https://oviainc.github.io/token_reducer/" target="_blank">Token Reducer Web App</a>..
+**Our main site:** https://oviainc.github.io/ai-services/
 
+**Try the web page live:** https://oviainc.github.io/token_reducer/
 
-## 🛠️ Installation
+## What is in this repository today
 
-To get started with the Token Reducer, clone this repository and install the required packages.
+This is an early, small repository — we describe it exactly as it stands:
 
-```bash
-git clone https://github.com/yourusername/token_reducer.git
-cd token_reducer
-pip install -r requirements.txt
-🔧 How to Use
-Basic Usage
-Here's a simple example of how to use the Token Reducer in your project:
+- `token_reducer.py` — a Python function, `token_reducer(file_path)`, that reads a text file, splits the text into words, removes a small set of common stop words (`and`, `the`, `is`, `in`, `to`, `of`), and returns the reduced text as a single string.
+- `index.html` — a standalone browser page titled “Character Chunk Separator”, served at https://oviainc.github.io/token_reducer/ — paste text in, and the page removes all whitespace and splits the result into chunks of 3,995 characters, each with a copy button, for moving large text into tools with per-message limits.
+- `README.md` — this file
 
-python
-Copy code
+There is no `requirements.txt`, no `CONTRIBUTING.md`, and no `LICENSE` file in this repository today. The Python function uses only the Python standard library, so no extra packages are needed to run the function as it stands. An earlier version of this README described stemming, lemmatization, synonym replacement, and n-gram analysis — those techniques are not in the current code, and this README now matches the code exactly. Anything added here will be documented in this README as it lands, with its purpose and how to run or read it.
+
+## How to use the Python utility
+
+```python
 from token_reducer import token_reducer
 
-# Example usage
-result = token_reducer('path/to/your/file.txt')
+# Reads the file, removes the stop words listed in the function,
+# and returns the reduced text as a string
+result = token_reducer("path/to/your/file.txt")
 print(result)
-🌐 Try it Online
-You can also try the Token Reducer online at Token Reducer Web App.
+```
 
-🎉 Benefits
-Efficiency: Reduces processing time and memory usage by handling smaller text sizes.
-Improved Model Performance: Enhances the quality of data fed into models by removing noise and irrelevant information.
-Customization: Tailor the function to fit specific requirements or datasets.
-📄 License
-This project is licensed under the MIT License. See the LICENSE file for details.
+Clone the repository, place a text file alongside `token_reducer.py` (or pass a full path), and call the function as shown. To extend the reduction, edit the `stop_words` set inside `token_reducer.py` — the function is deliberately small and readable so the list and the logic stay easy to adapt to a specific dataset or workflow.
 
-🤝 Contributing
-Contributions are welcome! Please read the CONTRIBUTING.md for details on how to contribute to this project.
+## How to use the web page
 
-📫 Contact
-For any inquiries, please reach out at: jason.inc@cyberservices.com
+Open https://oviainc.github.io/token_reducer/, paste text into the box, and select “Separate Text”. The page returns numbered extracts showing the character range of each chunk, with a copy button on each extract. The page runs entirely in the browser.
 
-Thank you for using the Token Reducer! 🌟
+## How this fits our work
 
-markdown
-Copy code
+- **Context engineering** — this repo is context engineering in miniature: deciding what text earns a place in the context window, removing filler before a model ever sees the text, and chunking long material so each piece fits the limits of the tool that receives it.
+- **AI agents** — agents read documents, logs, and tool output all day. Small, predictable reduction steps before that material reaches a model keep agent runs faster, cheaper, and easier to audit.
+- **Business intelligence and data** — preparing text for analysis follows the same discipline: clean, reduced, reproducible input produces results that can be explained and checked, whether the next step is a model, a search index, or a report.
+- **Virtual production** — scripts, briefs, and production documents are long text by nature. Chunking and reduction help move that material between writing, review, and generation tools without manual cutting and pasting.
 
-### Instructions:
-- Replace `yourusername` with your actual GitHub username in the installation instructions.
-- Update the email address in the contact section to your own before pasting it into your GitHub repository. 
+## Related repositories
 
-You can simply copy the entire block above and paste it into your `README.md` file!
+- [ai-services](https://github.com/Oviainc/ai-services) — our flagship site: AI agents, machine learning in production, and AI products for business
+- [machine-learning-engineering](https://github.com/Oviainc/machine-learning-engineering) — the engineering bridge that turns models and experiments into reliable, monitored systems
+- [artificial-intelligence](https://github.com/Oviainc/artificial-intelligence) — broader artificial intelligence exploration, learning, and reference work, including the guide set built there
+- [data-science](https://github.com/Oviainc/data-science) — data science foundations: data preparation, analysis, and business intelligence
 
-https://oviainc.github.io/token_reducer/
+## Working with us
+
+Start from our site: https://oviainc.github.io/ai-services/ — the contact form there is the fastest way to reach us.
+
+## License
+
+No licence file is present in this repository today. An earlier README referred to the MIT License, but no `LICENSE` file was ever added, so no licence is claimed here until a licence file is added and verified. The licence decision is flagged for review.
+
+---
+
+Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
