@@ -2,7 +2,7 @@
 
 We built this repository as a small, practical utility for working with large text files: reduce words from large text files so the text that remains is shorter, cleaner, and easier to feed into language models and analysis pipelines.
 
-Context is a budget. Every word sent to a model costs time, tokens, and attention, and long documents often carry repeated filler that adds cost without adding meaning. We keep this repo open as a concrete, working example of that idea at the smallest scale — one Python function and one browser page, described exactly as they stand.
+Context is a budget. Every word sent to a model costs time, tokens, and attention, and long documents often carry repeated filler that adds cost without adding meaning. We keep this repo open as a concrete, working example of that idea at the smallest scale, one Python function and one browser page, described exactly as they stand.
 
 **Our main site:** https://oviainc.github.io/ai-services/
 
@@ -10,13 +10,13 @@ Context is a budget. Every word sent to a model costs time, tokens, and attentio
 
 ## What is in this repository today
 
-This is an early, small repository — we describe it exactly as it stands:
+This is an early, small repository, we describe it exactly as it stands:
 
-- `token_reducer.py` — a Python function, `token_reducer(file_path)`, that reads a text file, splits the text into words, removes a small set of common stop words (`and`, `the`, `is`, `in`, `to`, `of`), and returns the reduced text as a single string.
-- `index.html` — a standalone browser page titled “Character Chunk Separator”, served at https://oviainc.github.io/token_reducer/ — paste text in, and the page removes all whitespace and splits the result into chunks of 3,995 characters, each with a copy button, for moving large text into tools with per-message limits.
-- `README.md` — this file
+- `token_reducer.py`, a Python function, `token_reducer(file_path)`, that reads a text file, splits the text into words, removes a small set of common stop words (`and`, `the`, `is`, `in`, `to`, `of`), and returns the reduced text as a single string.
+- `index.html`, a standalone browser page titled “Character Chunk Separator”, served at https://oviainc.github.io/token_reducer/, paste text in, and the page removes all whitespace and splits the result into chunks of 3,995 characters, each with a copy button, for moving large text into tools with per-message limits.
+- `README.md`, this file
 
-There is no `requirements.txt`, no `CONTRIBUTING.md`, and no `LICENSE` file in this repository today. The Python function uses only the Python standard library, so no extra packages are needed to run the function as it stands. An earlier version of this README described stemming, lemmatization, synonym replacement, and n-gram analysis — those techniques are not in the current code, and this README now matches the code exactly. Anything added here will be documented in this README as it lands, with its purpose and how to run or read it.
+There is no `requirements.txt`, no `CONTRIBUTING.md`, and no `LICENSE` file in this repository today. The Python function uses only the Python standard library, so no extra packages are needed to run the function as it stands. An earlier version of this README described stemming, lemmatization, synonym replacement, and n-gram analysis, those techniques are not in the current code, and this README now matches the code exactly. Anything added here will be documented in this README as it lands, with its purpose and how to run or read it.
 
 ## How to use the Python utility
 
